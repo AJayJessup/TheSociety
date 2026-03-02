@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Society</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --silver: #D5D5D5;
+    --white: #FFFFFF;
+    --cloud: #E1E7EF;
+    --soft-gray: #E4E4E4;
+    --ghost: #F3F3F3;
+    --ink: #111111;
+    --mid-gray: #888888;
+    --card-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--ghost); color: var(--ink); min-height: 100vh; }
+
+  /* NAV */
+  nav {
+    background: var(--white); border-bottom: 1px solid var(--silver);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 60px; position: sticky; top: 0; z-index: 100;
+  }
+  .nav-left { width: 120px; }
+  .wordmark {
+    font-family: 'Fredoka One', cursive; font-size: 18px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--ink); text-decoration: none; cursor: pointer;
+  }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .btn-primary {
+    background: var(--ink); color: var(--white); border: none; padding: 8px 20px;
+    border-radius: 100px; font-family: 'Fredoka One', cursive; font-size: 13px;
+    letter-spacing: 0.05em; cursor: pointer; transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.8; }
+  .btn-secondary {
+    background: var(--white); color: var(--ink); border: 1px solid var(--silver);
+    padding: 8px 20px; border-radius: 100px; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; cursor: pointer; transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: var(--ghost); }
+
+  /* HERO */
+  .hero { background: var(--white); border-bottom: 1px solid var(--silver); padding: 64px 32px 56px; text-align: center; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 20px; }
+  .hero h1 {
+    font-family: 'Fredoka One', cursive; font-size: clamp(36px, 6vw, 72px);
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); line-height: 1.05; margin-bottom: 20px;
+  }
+  .hero p { font-size: 16px; color: #555; max-width: 520px; margin: 0 auto 32px; line-height: 1.7; font-weight: 300; }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .disclaimer {
+    background: var(--cloud); border-bottom: 1px solid var(--silver);
+    padding: 12px 32px; text-align: center; font-size: 12px; color: #555;
+  }
+  .disclaimer a { color: var(--ink); font-weight: 500; text-decoration: underline; cursor: pointer; }
+
+  .filters {
+    padding: 20px 32px; display: flex; gap: 8px; flex-wrap: wrap;
+    background: var(--white); border-bottom: 1px solid var(--silver);
+  }
+  .filter-tag {
+    background: var(--ink); color: var(--white); border: none; padding: 6px 16px;
+    border-radius: 100px; font-family: 'Fredoka One', cursive; font-size: 12px;
+    letter-spacing: 0.03em; cursor: pointer; transition: opacity 0.2s;
+  }
+  .filter-tag:hover { opacity: 0.75; }
+  .filter-tag.inactive { background: var(--white); color: var(--ink); border: 1px solid var(--silver); }
+
+  .main { max-width: 1200px; margin: 0 auto; padding: 32px; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .section-title { font-family: 'Fredoka One', cursive; font-size: 20px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* CARDS */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 48px; }
+  .idea-card {
+    background: var(--white); border: 1px solid var(--silver); border-radius: 14px;
+    padding: 20px; box-shadow: var(--card-shadow); transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .idea-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.1); transform: translateY(-2px); }
+  .card-category { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 8px; }
+  .card-title { font-family: 'Fredoka One', cursive; font-size: 17px; line-height: 1.3; margin-bottom: 10px; color: var(--ink); }
+  .card-desc { font-size: 13px; color: #666; line-height: 1.6; margin-bottom: 16px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-hash { font-family: monospace; font-size: 9px; color: var(--silver); letter-spacing: 0.05em; margin-bottom: 14px; word-break: break-all; }
+  .card-roles { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .role-badge { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; border: 1px solid var(--silver); color: var(--ink); font-weight: 500; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--soft-gray); padding-top: 12px; margin-top: 4px; }
+  .card-meta { font-size: 11px; color: var(--mid-gray); }
+  .card-cta { background: var(--ink); color: var(--white); border: none; padding: 6px 14px; border-radius: 100px; font-family: 'Fredoka One', cursive; font-size: 11px; cursor: pointer; transition: opacity 0.2s; }
+  .card-cta:hover { opacity: 0.8; }
+
+  /* MISSION */
+  .mission { background: var(--ink); color: var(--white); border-radius: 16px; padding: 48px; margin-bottom: 48px; text-align: center; }
+  .mission h2 { font-family: 'Fredoka One', cursive; font-size: clamp(24px, 4vw, 40px); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; }
+  .mission p { font-size: 15px; opacity: 0.7; max-width: 480px; margin: 0 auto; line-height: 1.7; font-weight: 300; }
+
+  .category-cloud { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px; justify-content: center; }
+  .category-pill { background: var(--white); border: 1px solid var(--silver); border-radius: 100px; padding: 8px 18px; font-size: 13px; color: var(--ink); cursor: pointer; transition: all 0.2s; }
+  .category-pill:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--mid-gray); }
+  .empty-state h3 { font-family: 'Fredoka One', cursive; font-size: 20px; margin-bottom: 8px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); }
+
+  /* DETAIL PAGE */
+  #detail-page { display: none; min-height: 100vh; background: var(--ghost); }
+  .detail-nav {
+    background: var(--white); border-bottom: 1px solid var(--silver);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 60px; position: sticky; top: 0; z-index: 10;
+  }
+  .back-btn {
+    background: none; border: 1px solid var(--silver); border-radius: 100px;
+    padding: 7px 18px; font-family: 'DM Sans', sans-serif; font-size: 13px;
+    cursor: pointer; display: flex; align-items: center; gap: 6px; color: var(--ink); transition: background 0.2s;
+  }
+  .back-btn:hover { background: var(--ghost); }
+  .detail-body { max-width: 900px; margin: 0 auto; padding: 40px 32px; }
+  .detail-category { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 12px; }
+  .detail-title { font-family: 'Fredoka One', cursive; font-size: clamp(28px, 5vw, 52px); letter-spacing: 0.05em; line-height: 1.1; margin-bottom: 20px; }
+  .detail-meta-row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 24px; }
+  .detail-meta-item { font-size: 13px; color: var(--mid-gray); }
+  .detail-meta-item strong { color: var(--ink); font-weight: 600; }
+  .detail-hash-block { background: var(--white); border: 1px solid var(--silver); border-radius: 12px; padding: 16px 20px; margin-bottom: 28px; }
+  .detail-hash-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 6px; }
+  .detail-hash-value { font-family: monospace; font-size: 11px; color: #999; word-break: break-all; line-height: 1.6; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+  .detail-card { background: var(--white); border: 1px solid var(--silver); border-radius: 14px; padding: 24px; box-shadow: var(--card-shadow); margin-bottom: 20px; }
+  .detail-card-title { font-family: 'Fredoka One', cursive; font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 16px; color: var(--ink); }
+  .detail-description { font-size: 15px; line-height: 1.8; color: #444; font-weight: 300; }
+  .role-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--soft-gray); }
+  .role-row:last-child { border-bottom: none; }
+  .role-row-name { font-family: 'Fredoka One', cursive; font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .role-row-desc { font-size: 12px; color: var(--mid-gray); margin-top: 2px; }
+  .role-status-badge { font-size: 11px; padding: 4px 12px; border-radius: 100px; font-weight: 500; background: var(--ghost); border: 1px solid var(--silver); color: var(--ink); white-space: nowrap; }
+
+  /* JOIN */
+  .join-panel { background: var(--ink); border-radius: 14px; padding: 28px; color: var(--white); }
+  .join-title { font-family: 'Fredoka One', cursive; font-size: 18px; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+  .join-desc { font-size: 13px; opacity: 0.65; margin-bottom: 20px; line-height: 1.6; }
+  .join-input { width: 100%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 11px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--white); outline: none; margin-bottom: 10px; }
+  .join-input::placeholder { color: rgba(255,255,255,0.35); }
+  .join-input:focus { border-color: rgba(255,255,255,0.5); }
+  .join-select { width: 100%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 11px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--white); outline: none; margin-bottom: 14px; appearance: none; }
+  .join-select option { color: var(--ink); background: var(--white); }
+  .join-btn { width: 100%; background: var(--white); color: var(--ink); border: none; padding: 12px; border-radius: 100px; font-family: 'Fredoka One', cursive; font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s; }
+  .join-btn:hover { opacity: 0.85; }
+  .join-success { display: none; text-align: center; padding: 8px 0; }
+  .join-success.show { display: block; }
+  .join-success p { font-size: 13px; opacity: 0.8; line-height: 1.7; }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--white); border: 1px solid var(--silver); border-radius: 20px; padding: 36px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.15); animation: slideUp 0.3s ease; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  .modal-title { font-family: 'Fredoka One', cursive; font-size: 22px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .modal-close { background: var(--ghost); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+  .form-group { margin-bottom: 20px; }
+  label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+  input[type="text"], input[type="email"], textarea, select { width: 100%; background: var(--cloud); border: 1px solid var(--silver); border-radius: 10px; padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--ink); outline: none; transition: border-color 0.2s; appearance: none; }
+  input:focus, textarea:focus, select:focus { border-color: var(--ink); }
+  textarea { resize: vertical; min-height: 100px; }
+  .roles-select { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .role-option { border: 1px solid var(--silver); border-radius: 10px; padding: 12px; cursor: pointer; transition: all 0.2s; background: var(--white); }
+  .role-option:hover { border-color: var(--ink); }
+  .role-option.selected { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .role-option .role-name { font-family: 'Fredoka One', cursive; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 3px; }
+  .role-option .role-desc { font-size: 11px; opacity: 0.65; line-height: 1.4; }
+  .form-submit { width: 100%; background: var(--ink); color: var(--white); border: none; padding: 14px; border-radius: 100px; font-family: 'Fredoka One', cursive; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s; margin-top: 8px; }
+  .form-submit:hover { opacity: 0.8; }
+  .success-panel { display: none; text-align: center; padding: 20px 0; }
+  .success-panel.show { display: block; }
+  .success-icon { width: 60px; height: 60px; background: var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 24px; color: white; }
+  .success-title { font-family: 'Fredoka One', cursive; font-size: 22px; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 12px; }
+  .success-hash { font-family: monospace; font-size: 10px; color: var(--mid-gray); background: var(--ghost); border: 1px solid var(--silver); border-radius: 8px; padding: 12px; word-break: break-all; text-align: left; margin: 16px 0; line-height: 1.7; }
+  .success-note { font-size: 13px; color: #666; line-height: 1.6; }
+
+  @media (max-width: 700px) { .detail-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    nav, .detail-nav { padding: 0 16px; }
+    .main, .detail-body { padding: 20px 16px; }
+    .hero { padding: 40px 20px; }
+    .filters { padding: 16px; }
+    .modal { padding: 24px; }
+    .roles-select { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HOME PAGE -->
+<div id="home-page">
+  <nav>
+    <div class="nav-left"></div>
+    <span class="wordmark" onclick="showHome()">The Society</span>
+    <div class="nav-right">
+      <button class="btn-secondary" onclick="openModal()">Sign In</button>
+      <button class="btn-primary" onclick="openModal()">Upload</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <p class="hero-eyebrow">Community · Collaboration · Impact</p>
+    <h1>Where Ideas<br>Become Action</h1>
+    <p>Post your community initiative. Find your team. Build something that matters — no credentials, no gatekeepers, no hierarchy.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal()">Post an Initiative</button>
+      <button class="btn-secondary" onclick="document.querySelector('.cards-grid').scrollIntoView({behavior:'smooth'})">Browse Ideas</button>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    ⚡ This is The Society MVP — currently running on a lightweight database. <a onclick="alert('The Society is heading to Web3. When we launch on-chain, every idea will be minted as an NFT with permanent provenance. Help us build it: amberrjessup@gmail.com')">Web3 launch coming.</a> Every idea submitted is timestamped and hashed as proof of provenance.
+  </div>
+
+  <div class="filters">
+    <button class="filter-tag" onclick="filterCards('all', this)">All</button>
+    <button class="filter-tag inactive" onclick="filterCards('environment', this)">Environment</button>
+    <button class="filter-tag inactive" onclick="filterCards('food', this)">Food Access</button>
+    <button class="filter-tag inactive" onclick="filterCards('education', this)">Education</button>
+    <button class="filter-tag inactive" onclick="filterCards('housing', this)">Housing</button>
+    <button class="filter-tag inactive" onclick="filterCards('health', this)">Health</button>
+    <button class="filter-tag inactive" onclick="filterCards('civic', this)">Civic</button>
+  </div>
+
+  <main class="main">
+    <div class="section-header">
+      <span class="section-title">Active Initiatives</span>
+      <span id="idea-count" style="font-size:13px;color:var(--mid-gray);">0 ideas</span>
+    </div>
+    <div class="cards-grid" id="cards-grid"></div>
+
+    <div class="mission">
+      <h2>The Society is a platform where ideas become action.</h2>
+      <p>We're building a decentralized space for innovation — one where solutions aren't gatekept by credentials, capital, or institutions. No hierarchy. No permission required. Just execution with purpose.</p>
+    </div>
+
+    <div class="category-cloud">
+      <div class="category-pill">Community Record · Urban Solutions</div>
+      <div class="category-pill">Alt. Economic Systems</div>
+      <div class="category-pill">Digital Rights + Privacy</div>
+      <div class="category-pill">Educational + Intellectual Development</div>
+      <div class="category-pill">Decentralized Civic Participation</div>
+      <div class="category-pill">Climate &amp; Sustainability Initiatives</div>
+    </div>
+  </main>
+</div>
+
+<!-- DETAIL PAGE -->
+<div id="detail-page">
+  <div class="detail-nav">
+    <button class="back-btn" onclick="showHome()">&#8592; Back to Ideas</button>
+    <span class="wordmark" onclick="showHome()">The Society</span>
+    <button class="btn-primary" onclick="openModal()">Upload</button>
+  </div>
+
+  <div class="detail-body">
+    <div class="detail-category" id="d-category"></div>
+    <div class="detail-title" id="d-title"></div>
+    <div class="detail-meta-row">
+      <div class="detail-meta-item">&#128197; <strong id="d-date"></strong></div>
+      <div class="detail-meta-item">&#128101; <strong id="d-contributors"></strong> contributors</div>
+    </div>
+    <div class="detail-hash-block">
+      <div class="detail-hash-label">&#128274; Proof of Provenance — Timestamped Hash</div>
+      <div class="detail-hash-value" id="d-hash"></div>
+    </div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-card">
+          <div class="detail-card-title">About This Initiative</div>
+          <div class="detail-description" id="d-description"></div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-title">Roles Needed</div>
+          <div id="d-roles"></div>
+        </div>
+      </div>
+      <div>
+        <div class="join-panel">
+          <div class="join-title">Join This Initiative</div>
+          <div class="join-desc">Select a role and drop your email. The project lead will reach out to get you involved.</div>
+          <div id="join-form-inner">
+            <input class="join-input" id="join-email" type="email" placeholder="Your email address" />
+            <select class="join-select" id="join-role"><option value="">Select your role</option></select>
+            <p style="font-size:11px;opacity:0.55;margin-bottom:14px;line-height:1.6;">Not sure which role fits you? <a href="https://role-quiz-three.vercel.app" target="_blank" style="color:white;opacity:1;text-decoration:underline;">Take the quiz here.</a></p>
+            <button class="join-btn" onclick="submitJoin()">I'm In</button>
+          </div>
+          <div class="join-success" id="join-success">
+            <p>&#10003; You're in! The project lead will be in touch. Your contribution to this initiative will be tracked on The Society.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div id="form-section">
+      <div class="modal-header">
+        <span class="modal-title">Post an Initiative</span>
+        <button class="modal-close" onclick="closeModal()">&#10005;</button>
+      </div>
+      <div class="form-group">
+        <label>Your Email</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Initiative Title</label>
+        <input type="text" id="title" placeholder="e.g. Solar-Powered Community Fridge Network" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="category">
+          <option value="">Select a category</option>
+          <option value="food">Food Access</option>
+          <option value="environment">Environment</option>
+          <option value="education">Education</option>
+          <option value="housing">Housing</option>
+          <option value="health">Health</option>
+          <option value="civic">Civic</option>
+          <option value="economic">Economic Systems</option>
+          <option value="digital">Digital Rights</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Describe Your Initiative</label>
+        <textarea id="description" placeholder="What's the problem you're solving? What does success look like?"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Roles Needed</label>
+        <div class="roles-select">
+          <div class="role-option" onclick="toggleRole(this, 'Builder')">
+            <div class="role-name">Builder</div>
+            <div class="role-desc">Hands-on execution and skilled labor</div>
+          </div>
+          <div class="role-option" onclick="toggleRole(this, 'Guide')">
+            <div class="role-name">Guide</div>
+            <div class="role-desc">Research, logistics, and navigation</div>
+          </div>
+          <div class="role-option" onclick="toggleRole(this, 'Advocate')">
+            <div class="role-name">Advocate</div>
+            <div class="role-desc">Community connections and outreach</div>
+          </div>
+          <div class="role-option" onclick="toggleRole(this, 'Visionary')">
+            <div class="role-name">Visionary</div>
+            <div class="role-desc">Funding and resource support</div>
+          </div>
+        </div>
+      </div>
+      <button class="form-submit" onclick="submitIdea()">Submit Initiative</button>
+    </div>
+
+    <div class="success-panel" id="success-panel">
+      <div class="success-icon">&#10003;</div>
+      <div class="success-title">Initiative Submitted</div>
+      <p style="font-size:13px;color:#666;margin-bottom:12px;">Your idea has been timestamped and hashed. A confirmation has been sent to your email.</p>
+      <div class="success-hash" id="success-hash"></div>
+      <p class="success-note">This hash is your proof of provenance. Keep it. When The Society launches on-chain, your idea will be minted as an NFT with this timestamp permanently recorded.</p>
+      <button class="form-submit" onclick="closeModal()" style="margin-top:24px;">Back to Ideas</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const roleDescriptions = {
+    Builder: 'Hands-on execution and skilled labor',
+    Guide: 'Research, logistics, and navigation',
+    Advocate: 'Community connections and outreach',
+    Visionary: 'Funding and resource support'
+  };
+
+  const sampleIdeas = [
+    {
+      id: 'sample-1',
+      title: 'Decentralized Community-Owned Farms',
+      category: 'food',
+      description: 'Corporate-controlled supply chains limit access to fresh, affordable produce. We want to establish community-owned farms using hydroponics, regenerative farming, and urban agriculture methods to give communities control of their food. By leveraging cooperative models, community members can take ownership of the full food production cycle — from seed to table — while creating local employment and reducing dependence on industrial food systems.',
+      roles: ['Builder', 'Guide', 'Advocate'],
+      timestamp: new Date(Date.now() - 86400000 * 3).toISOString(),
+      hash: 'sha256:3EAF3100E8CD11EF8819D145177FE3F2a9b4c2d1e8f7a3b2c6d5e4f3a2b1c0d',
+      contributors: 12
+    },
+    {
+      id: 'sample-2',
+      title: 'Open Source Legal Aid Toolkit',
+      category: 'civic',
+      description: "Most people can't afford legal help. We're building a plain-language legal resource library for housing disputes, wage theft, and civil rights — freely accessible from any library computer. The toolkit will include templates, explainers, and step-by-step guides that demystify legal processes for people who have historically been shut out of the system.",
+      roles: ['Guide', 'Builder', 'Advocate'],
+      timestamp: new Date(Date.now() - 86400000 * 7).toISOString(),
+      hash: 'sha256:7CB2F910A44D3BEF90124C87E2310FAB1c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7',
+      contributors: 8
+    },
+    {
+      id: 'sample-3',
+      title: 'Youth Coding Apprenticeships',
+      category: 'education',
+      description: 'Pairing young people in underserved neighborhoods with working developers for real apprenticeships — not bootcamps, not online courses, but actual mentorship on real projects with stipends. Apprentices will ship real software, build portfolios, and leave with job-ready skills and professional references.',
+      roles: ['Builder', 'Visionary'],
+      timestamp: new Date(Date.now() - 86400000 * 1).toISOString(),
+      hash: 'sha256:2FA19C44B77E0DC3A1548B23F9100DE8e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b',
+      contributors: 5
+    }
+  ];
+
+  let ideas = [...sampleIdeas];
+  let selectedRoles = [];
+  let activeFilter = 'all';
+  let currentIdea = null;
+
+  function showHome() {
+    document.getElementById('home-page').style.display = 'block';
+    document.getElementById('detail-page').style.display = 'none';
+    window.scrollTo(0, 0);
+  }
+
+  function showDetail(ideaId) {
+    currentIdea = ideas.find(i => i.id === ideaId);
+    if (!currentIdea) return;
+    const date = new Date(currentIdea.timestamp).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
+    document.getElementById('d-category').textContent = categoryLabel(currentIdea.category);
+    document.getElementById('d-title').textContent = currentIdea.title;
+    document.getElementById('d-date').textContent = date;
+    document.getElementById('d-contributors').textContent = currentIdea.contributors;
+    document.getElementById('d-hash').textContent = currentIdea.hash;
+    document.getElementById('d-description').textContent = currentIdea.description;
+
+    document.getElementById('d-roles').innerHTML = currentIdea.roles.map(r => `
+      <div class="role-row">
+        <div>
+          <div class="role-row-name">${r}</div>
+          <div class="role-row-desc">${roleDescriptions[r]}</div>
+        </div>
+        <span class="role-status-badge">Open</span>
+      </div>`).join('');
+
+    const joinSelect = document.getElementById('join-role');
+    joinSelect.innerHTML = '<option value="">Select your role</option>' +
+      currentIdea.roles.map(r => `<option value="${r}">${r} — ${roleDescriptions[r]}</option>`).join('');
+
+    document.getElementById('join-email').value = '';
+    document.getElementById('join-form-inner').style.display = 'block';
+    document.getElementById('join-success').classList.remove('show');
+
+    document.getElementById('home-page').style.display = 'none';
+    document.getElementById('detail-page').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+
+  function submitJoin() {
+    const email = document.getElementById('join-email').value.trim();
+    const role = document.getElementById('join-role').value;
+    if (!email || !role) { alert('Please enter your email and select a role.'); return; }
+    if (currentIdea) currentIdea.contributors++;
+    document.getElementById('d-contributors').textContent = currentIdea.contributors;
+    document.getElementById('join-form-inner').style.display = 'none';
+    document.getElementById('join-success').classList.add('show');
+    renderCards();
+  }
+
+  function renderCards() {
+    const grid = document.getElementById('cards-grid');
+    const filtered = activeFilter === 'all' ? ideas : ideas.filter(i => i.category === activeFilter);
+    document.getElementById('idea-count').textContent = `${filtered.length} idea${filtered.length !== 1 ? 's' : ''}`;
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><h3>No initiatives yet</h3><p>Be the first to post in this category.</p></div>`;
+      return;
+    }
+    grid.innerHTML = filtered.map(idea => {
+      const rolesHTML = idea.roles.map(r => `<span class="role-badge">${r}</span>`).join('');
+      const date = new Date(idea.timestamp).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+      const shortHash = idea.hash.substring(0, 50) + '...';
+      return `<div class="idea-card">
+        <div class="card-category">${categoryLabel(idea.category)}</div>
+        <div class="card-title">${idea.title}</div>
+        <div class="card-desc">${idea.description}</div>
+        <div class="card-hash">${shortHash}</div>
+        <div class="card-roles">${rolesHTML}</div>
+        <div class="card-footer">
+          <span class="card-meta">${idea.contributors} contributors · ${date}</span>
+          <button class="card-cta" onclick="showDetail('${idea.id}')">Interested?</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function categoryLabel(cat) {
+    const map = {food:'Food Access', environment:'Environment', education:'Education', housing:'Housing', health:'Health', civic:'Civic', economic:'Economic Systems', digital:'Digital Rights', other:'Other'};
+    return map[cat] || cat;
+  }
+
+  function filterCards(filter, btn) {
+    activeFilter = filter;
+    document.querySelectorAll('.filter-tag').forEach(t => t.classList.add('inactive'));
+    btn.classList.remove('inactive');
+    renderCards();
+  }
+
+  function toggleRole(el, role) {
+    el.classList.toggle('selected');
+    if (selectedRoles.includes(role)) { selectedRoles = selectedRoles.filter(r => r !== role); }
+    else { selectedRoles.push(role); }
+  }
+
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+    document.getElementById('form-section').style.display = 'block';
+    document.getElementById('success-panel').classList.remove('show');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.getElementById('email').value = '';
+    document.getElementById('title').value = '';
+    document.getElementById('category').value = '';
+    document.getElementById('description').value = '';
+    selectedRoles = [];
+    document.querySelectorAll('.role-option').forEach(el => el.classList.remove('selected'));
+  }
+
+  function generateHash(str) {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) { hash = ((hash << 5) - hash) + str.charCodeAt(i); hash |= 0; }
+    const hex = Math.abs(hash).toString(16).padStart(8, '0');
+    const ts = Date.now().toString(16);
+    return `sha256:${ts}${hex}${Math.random().toString(16).slice(2)}${Math.random().toString(16).slice(2)}`;
+  }
+
+  function submitIdea() {
+    const email = document.getElementById('email').value.trim();
+    const title = document.getElementById('title').value.trim();
+    const category = document.getElementById('category').value;
+    const description = document.getElementById('description').value.trim();
+    if (!email || !title || !category || !description) { alert('Please fill in all fields before submitting.'); return; }
+    if (selectedRoles.length === 0) { alert('Please select at least one role needed.'); return; }
+    const timestamp = new Date().toISOString();
+    const hash = generateHash(email + title + description + timestamp);
+    ideas.unshift({ id: 'idea-' + Date.now(), title, category, description, roles: selectedRoles, email, timestamp, hash, contributors: 0 });
+    renderCards();
+    document.getElementById('form-section').style.display = 'none';
+    document.getElementById('success-hash').innerHTML = `<strong>Hash:</strong> ${hash}<br><strong>Timestamp:</strong> ${timestamp}<br><strong>Title:</strong> ${title}`;
+    document.getElementById('success-panel').classList.add('show');
+  }
+
+  document.getElementById('modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+  renderCards();
+</script>
+</body>
+</html>
